@@ -26,6 +26,7 @@ data class P2PConfig(
     var strictKeyNegotiation: Boolean = false,
     var enableQuic: Boolean = false,
     var enableWebrtc: Boolean = false,
+    var enableWebrtcSignaling: Boolean = true,
     var enableWebtransport: Boolean = false,
     var enableTcp: Boolean = false,
     var disableRelay: Boolean = false,
@@ -127,6 +128,7 @@ data class P2PConfig(
         val tr = root.optJSONObject("transports") ?: JSONObject()
         tr.put("enable_quic_reuse", enableQuic)
         tr.put("enable_webrtc", enableWebrtc)
+        tr.put("enable_webrtc_signaling", enableWebrtcSignaling)
         tr.put("enable_webtransport", enableWebtransport)
         tr.put("enable_tcp_reuse", enableTcp)
         tr.put("disable_relay", disableRelay)
@@ -279,6 +281,7 @@ data class P2PConfig(
         val transports = JSONObject()
         transports.put("enable_quic_reuse", enableQuic)
         transports.put("enable_webrtc", enableWebrtc)
+        transports.put("enable_webrtc_signaling", enableWebrtcSignaling)
         transports.put("enable_webtransport", enableWebtransport)
         transports.put("enable_tcp_reuse", enableTcp)
         transports.put("disable_relay", disableRelay)
@@ -391,6 +394,7 @@ data class P2PConfig(
                 val tr = root.getJSONObject("transports")
                 if (tr.has("enable_quic_reuse")) cfg.enableQuic = tr.getBoolean("enable_quic_reuse")
                 if (tr.has("enable_webrtc")) cfg.enableWebrtc = tr.getBoolean("enable_webrtc")
+                if (tr.has("enable_webrtc_signaling")) cfg.enableWebrtcSignaling = tr.getBoolean("enable_webrtc_signaling")
                 if (tr.has("enable_webtransport")) cfg.enableWebtransport = tr.getBoolean("enable_webtransport")
                 if (tr.has("enable_tcp_reuse")) cfg.enableTcp = tr.getBoolean("enable_tcp_reuse")
                 if (tr.has("disable_relay")) cfg.disableRelay = tr.getBoolean("disable_relay")
@@ -401,6 +405,7 @@ data class P2PConfig(
             } else {
                 if (root.has("enable_quic")) cfg.enableQuic = root.getBoolean("enable_quic")
                 if (root.has("enable_webrtc")) cfg.enableWebrtc = root.getBoolean("enable_webrtc")
+                if (root.has("enable_webrtc_signaling")) cfg.enableWebrtcSignaling = root.getBoolean("enable_webrtc_signaling")
                 if (root.has("enable_webtransport")) cfg.enableWebtransport = root.getBoolean("enable_webtransport")
                 if (root.has("enable_tcp")) cfg.enableTcp = root.getBoolean("enable_tcp")
                 if (root.has("disable_relay")) cfg.disableRelay = root.getBoolean("disable_relay")

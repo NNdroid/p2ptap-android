@@ -740,6 +740,7 @@ class P2PTapVpnService : VpnService(), Protector, NetworkProtector, StateListene
         activeStateListener = null
         P2PTap.setConfigStore(null)
         P2PTap.setInterfaceProvider(null)
+        P2PTap.setNetworkProtector(null)
         P2PTap.setProtector(null)
         P2PTap.setLogCallback(null)
     }
@@ -1111,6 +1112,12 @@ class P2PTapVpnService : VpnService(), Protector, NetworkProtector, StateListene
         } catch (e: Exception) {
             return null
         }
+        // Unspecified/loopback/link-local/multicast sockets (e.g. wildcard UDP/TCP
+        // listeners on 0.0.0.0:0 or [::]:0) must not be pinned to a single interface;
+        // let the caller fall back to plain VpnService.protect(fd).
+        if (ip.isAnyLocalAddress || ip.isLoopbackAddress || ip.isLinkLocalAddress || ip.isMulticastAddress) {
+            return null
+        }
         val cm = getSystemService(ConnectivityManager::class.java) ?: return null
         val ipBytes = ip.address
         val candidates = ArrayList<Pair<Network, LinkProperties>>()
@@ -1131,15 +1138,22 @@ class P2PTapVpnService : VpnService(), Protector, NetworkProtector, StateListene
             }
         }
 
-        // 2. Public destination: same-family networks, Wi-Fi first, then
-        // cellular, then whatever has validated internet, then anything.
+        // 2. Public destination: same-family networks with real internet reachability
+        // first (validated internet, preferring Wi-Fi then cellular), so a captive
+        // or LAN-only Wi-Fi network does not black-hole dials while cellular works.
         val family = candidates.filter { (_, lp) ->
             lp.linkAddresses.any { it.address.address.size == ipBytes.size }
         }.ifEmpty { candidates }
         fun capsOf(n: Network): NetworkCapabilities? = cm.getNetworkCapabilities(n)
-        return family.firstOrNull { capsOf(it.first)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }?.first
-            ?: family.firstOrNull { capsOf(it.first)?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true }?.first
-            ?: family.firstOrNull { capsOf(it.first)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true }?.first
+        fun hasInternet(n: Network): Boolean = capsOf(n)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+        fun isValidated(n: Network): Boolean = hasInternet(n) && capsOf(n)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+
+        return family.firstOrNull { isValidated(it.first) && capsOf(it.first)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }?.first
+            ?: family.firstOrNull { isValidated(it.first) && capsOf(it.first)?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true }?.first
+            ?: family.firstOrNull { isValidated(it.first) }?.first
+            ?: family.firstOrNull { hasInternet(it.first) && capsOf(it.first)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }?.first
+            ?: family.firstOrNull { hasInternet(it.first) && capsOf(it.first)?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true }?.first
+            ?: family.firstOrNull { hasInternet(it.first) }?.first
             ?: family.firstOrNull()?.first
     }
 
