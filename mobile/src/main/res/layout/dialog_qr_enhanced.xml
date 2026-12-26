@@ -4,76 +4,78 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_code_block">
+    android:background="@android:color/transparent"
+    android:overScrollMode="never">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="20dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/dialog_qr_title"
             android:textColor="?attr/colorOnSurface"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textFontWeight="600"
+            android:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="18dp"
             android:gravity="center"
             android:text="@string/qr_scan_hint"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
         <!-- QR Code Container Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="18dp"
             app:cardBackgroundColor="@android:color/white"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp"
-            app:strokeColor="?attr/colorOutlineVariant"
-            app:strokeWidth="1dp">
+            app:cardCornerRadius="@dimen/m3_card_radius_small"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
             <ImageView
                 android:id="@+id/ivQrCode"
-                android:layout_width="260dp"
-                android:layout_height="260dp"
-                android:layout_margin="12dp"
+                android:layout_width="244dp"
+                android:layout_height="244dp"
+                android:layout_margin="16dp"
                 android:contentDescription="@string/dialog_qr_title"
                 android:scaleType="fitCenter" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Information Cards -->
         <!-- Node & Peer ID Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="14dp"
-            app:strokeColor="?attr/colorOutlineVariant"
-            app:strokeWidth="1dp">
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="@color/m3_card"
+            app:cardCornerRadius="@dimen/m3_card_radius_small"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:orientation="vertical">
 
                 <!-- Node Name -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="13dp">
 
                     <TextView
                         android:layout_width="0dp"
@@ -81,45 +83,48 @@
                         android:layout_weight="1"
                         android:text="@string/label_node_name"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tvQrNodeName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
                         android:textColor="?attr/colorOnSurface"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
+                        android:textFontWeight="600"
+                        android:textSize="13.5sp"
                         tools:text="Android-Device-88" />
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="?attr/colorOutlineVariant" />
+                    android:layout_height="@dimen/m3_seam"
+                    android:background="@color/m3_seam" />
 
                 <!-- Peer ID -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingTop="11dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="11dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_peer_id"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tvQrPeerId"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="4dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:ellipsize="middle"
                         android:fontFamily="monospace"
@@ -130,65 +135,70 @@
 
                     <ImageView
                         android:id="@+id/ivCopyPeerId"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="4dp"
+                        android:contentDescription="@string/label_peer_id"
+                        android:padding="6dp"
                         android:src="@drawable/ic_copy"
                         app:tint="?attr/colorPrimary" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Network Addresses Card (IPv4 + IPv6) -->
+        <!-- Network Addresses Card (IPv4 + IPv6 + Subnets) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="14dp"
-            app:strokeColor="?attr/colorOutlineVariant"
-            app:strokeWidth="1dp">
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/m3_card"
+            app:cardCornerRadius="@dimen/m3_card_radius_small"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:orientation="vertical">
 
                 <!-- Virtual IPv4 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingTop="11dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="11dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_tap_ip"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tvQrIpv4"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="4dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:fontFamily="monospace"
                         android:textColor="@color/status_connected"
+                        android:textFontWeight="600"
                         android:textSize="13sp"
-                        android:textStyle="bold"
                         tools:text="10.0.0.88/24" />
 
                     <ImageView
                         android:id="@+id/ivCopyIpv4"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="4dp"
+                        android:contentDescription="@string/label_tap_ip"
+                        android:padding="6dp"
                         android:src="@drawable/ic_copy"
                         app:tint="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -198,38 +208,42 @@
                     android:id="@+id/layoutQrIpv6"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="11dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_virtual_ipv6"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tvQrIpv6"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="4dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:ellipsize="middle"
                         android:fontFamily="monospace"
                         android:singleLine="true"
                         android:textColor="?attr/colorSecondary"
+                        android:textFontWeight="600"
                         android:textSize="12sp"
-                        android:textStyle="bold"
                         tools:text="fd66:f2f:2091::88/64" />
 
                     <ImageView
                         android:id="@+id/ivCopyIpv6"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="4dp"
+                        android:contentDescription="@string/label_virtual_ipv6"
+                        android:padding="6dp"
                         android:src="@drawable/ic_copy"
                         app:tint="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -239,22 +253,25 @@
                     android:id="@+id/layoutQrSubnets"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="13dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_subnets"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tvQrSubnets"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:fontFamily="monospace"
                         android:textColor="?attr/colorOnSurface"
@@ -267,22 +284,24 @@
         <!-- Action Buttons -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCopyQrUri"
+            style="@style/Widget.P2ptap.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:text="@string/btn_copy_qr_content"
             app:icon="@drawable/ic_copy"
-            app:iconGravity="textStart" />
+            app:iconGravity="textStart"
+            app:iconSize="18dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnShareQrText"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.P2ptap.Button.FilledTonalButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
             android:text="@string/btn_share_qr_img"
             app:icon="@drawable/ic_share"
-            app:iconGravity="textStart" />
+            app:iconGravity="textStart"
+            app:iconSize="18dp" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

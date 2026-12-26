@@ -45,9 +45,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/btn_switch_text_mode"
+            android:textSize="13sp"
             app:icon="@drawable/ic_text"
-            app:iconSize="18dp" />
+            app:iconSize="17dp" />
 
         <ImageView
             android:id="@+id/ivClose"
@@ -129,40 +132,42 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddAddress"
-                    style="@style/Widget.P2ptap.Button.FilledTonalButton"
+                    style="@style/Widget.P2ptap.Button.CompactTonal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="4dp"
                     android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="@string/btn_add_address"
-                    android:textSize="13sp"
                     app:icon="@drawable/ic_add"
-                    app:iconSize="17dp" />
+                    app:iconGravity="textStart" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnScanQr"
-                    style="@style/Widget.P2ptap.Button.FilledTonalButton"
+                    style="@style/Widget.P2ptap.Button.CompactTonal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
-                    android:layout_marginEnd="2dp"
+                    android:layout_marginHorizontal="2dp"
                     android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="@string/btn_scan_qr"
-                    android:textSize="13sp"
                     app:icon="@drawable/ic_qr_scan"
-                    app:iconSize="17dp" />
+                    app:iconGravity="textStart" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPasteClipboard"
-                    style="@style/Widget.P2ptap.Button.FilledTonalButton"
+                    style="@style/Widget.P2ptap.Button.CompactTonal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="@string/btn_paste_clip"
-                    android:textSize="13sp"
                     app:icon="@drawable/ic_paste"
-                    app:iconSize="17dp" />
+                    app:iconGravity="textStart" />
             </LinearLayout>
         </LinearLayout>
 

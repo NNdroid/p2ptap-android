@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_code_block"
+    android:background="@color/m3_page"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -13,42 +13,43 @@
         android:layout_height="wrap_content"
         android:text="@string/dialog_scan_result_title"
         android:textColor="?attr/colorOnSurface"
-        android:textSize="17sp"
-        android:textStyle="bold" />
+        android:textFontWeight="600"
+        android:textSize="20sp" />
 
     <!-- Node Card -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:layout_marginBottom="16dp"
-        app:cardBackgroundColor="?attr/colorSurface"
-        app:cardCornerRadius="14dp"
-        app:strokeColor="?attr/colorOutlineVariant"
-        app:strokeWidth="1dp">
+        app:cardBackgroundColor="@color/m3_card"
+        app:cardCornerRadius="@dimen/m3_card_radius_small"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="16dp">
 
             <TextView
                 android:id="@+id/tvScanNodeName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="?attr/colorOnSurface"
-                android:textSize="15sp"
-                android:textStyle="bold"
+                android:textFontWeight="600"
+                android:textSize="16sp"
                 tools:text="Node-Alpha-Win11" />
 
             <TextView
                 android:id="@+id/tvScanIps"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:fontFamily="monospace"
                 android:textColor="@color/status_connected"
+                android:textFontWeight="600"
                 android:textSize="13sp"
                 tools:text="IPv4: 10.0.0.2/24 | IPv6: fd00::2" />
 
@@ -61,19 +62,20 @@
                 android:fontFamily="monospace"
                 android:singleLine="true"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="11sp"
+                android:textSize="11.5sp"
                 tools:text="PeerID: 12D3KooW..." />
 
             <TextView
                 android:id="@+id/tvScanMultiaddrs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_code_block"
                 android:fontFamily="monospace"
-                android:padding="8dp"
+                android:lineSpacingExtra="2dp"
+                android:padding="10dp"
                 android:textColor="?attr/colorOnSurface"
-                android:textSize="11sp"
+                android:textSize="11.5sp"
                 android:visibility="gone"
                 tools:text="/ip4/192.168.1.100/udp/4001/quic-v1/p2p/12D3..." />
         </LinearLayout>
@@ -83,7 +85,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="10dp"
         android:text="@string/scan_import_method"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="13sp" />
@@ -91,40 +93,44 @@
     <!-- Action 1: Add to Static Peers -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddStaticPeer"
+        style="@style/Widget.P2ptap.Button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="6dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/action_add_static_peer"
         app:icon="@drawable/ic_add"
-        app:iconGravity="textStart" />
+        app:iconGravity="textStart"
+        app:iconSize="18dp" />
 
     <!-- Action 2: Add to Bootstrap Peers -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddBootstrapPeer"
-        style="@style/Widget.Material3.Button.TonalButton"
+        style="@style/Widget.P2ptap.Button.FilledTonalButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="6dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/action_add_bootstrap_peer"
         app:icon="@drawable/ic_peers"
-        app:iconGravity="textStart" />
+        app:iconGravity="textStart"
+        app:iconSize="18dp" />
 
     <!-- Action 3: Override Full Config (if full config payload) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnImportFullConfig"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        style="@style/Widget.P2ptap.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="6dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/action_import_full_config"
         android:visibility="gone"
         app:icon="@drawable/ic_restore"
-        app:iconGravity="textStart" />
+        app:iconGravity="textStart"
+        app:iconSize="18dp" />
 
     <!-- Cancel -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCancelScan"
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.P2ptap.Button.TextButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/btn_cancel" />

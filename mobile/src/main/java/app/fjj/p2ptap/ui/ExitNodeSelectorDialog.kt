@@ -71,9 +71,9 @@ class ExitNodeSelectorDialog : LiveDataSheet() {
         val b = _binding ?: return
         val ctx = context ?: return
         val target = AppConfigManager.load(ctx).exitNode.trim()
-        val primary = ContextCompat.getColor(ctx, R.color.brand_primary)
-        val stroke = ContextCompat.getColor(ctx, R.color.card_stroke)
-        b.cardAutoMode.strokeColor = if (target.isBlank()) primary else stroke
+        val cardDefault = ContextCompat.getColor(ctx, R.color.m3_card)
+        val cardSelected = ContextCompat.getColor(ctx, R.color.m3_card_press)
+        b.cardAutoMode.setCardBackgroundColor(if (target.isBlank()) cardSelected else cardDefault)
         b.ivAutoChecked.visibility = if (target.isBlank()) View.VISIBLE else View.GONE
         b.btnRefreshPeers.isEnabled = state == "RUNNING" && !data.refreshing
         b.tvSelection.text = when {
@@ -115,7 +115,13 @@ class ExitNodeSelectorDialog : LiveDataSheet() {
             })
             item.tvBadge.text = if (peer.isExitNode) "${getString(R.string.telemetry_exit_gateway)} · $connection"
                 else getString(R.string.telemetry_not_gateway)
-            item.tvBadge.setTextColor(ContextCompat.getColor(ctx, if (peer.isExitNode) R.color.brand_primary else R.color.text_muted))
+            val (badgeBg, badgeFg) = when {
+                peer.isExitNode && peer.healthy() -> R.drawable.bg_tag_green to R.color.md_on_tertiary_container
+                peer.isExitNode -> R.drawable.bg_tag_amber to R.color.m3_on_amber_container
+                else -> R.drawable.bg_tag_neutral to R.color.md_on_surface_variant
+            }
+            item.tvBadge.setBackgroundResource(badgeBg)
+            item.tvBadge.setTextColor(ContextCompat.getColor(ctx, badgeFg))
             item.tvRtt.text = if (peer.rttMeasured) String.format(Locale.getDefault(), "%.1f ms", peer.rtt)
                 else getString(R.string.telemetry_unmeasured)
             item.tvIpAndPid.text = buildString {
@@ -125,7 +131,7 @@ class ExitNodeSelectorDialog : LiveDataSheet() {
                 append("\n${peer.os.ifBlank { getString(R.string.telemetry_unknown) }} · ${peer.version.ifBlank { getString(R.string.telemetry_unknown) }}")
                 if (peer.rttSource.isNotBlank()) append("\n${peer.rttSource}")
             }
-            item.cardPeer.strokeColor = if (selected) primary else stroke
+            item.cardPeer.setCardBackgroundColor(if (selected) cardSelected else cardDefault)
             item.ivSelectedCheck.visibility = if (selected) View.VISIBLE else View.GONE
             item.cardPeer.isEnabled = peer.isExitNode && peer.healthy() && state == "RUNNING"
             item.cardPeer.alpha = if (item.cardPeer.isEnabled) 1f else 0.65f

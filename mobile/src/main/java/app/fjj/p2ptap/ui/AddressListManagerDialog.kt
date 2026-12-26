@@ -6,6 +6,7 @@ import android.app.Dialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.res.ColorStateList
 import androidx.core.content.ContextCompat
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -380,7 +381,9 @@ class AddressListManagerDialog : BottomSheetDialogFragment() {
 
             val badge = detectProtocolBadge(addr)
             b.tvProtocolBadge.text = badge.first
-            b.tvProtocolBadge.setBackgroundColor(ContextCompat.getColor(requireContext(), badge.second))
+            b.tvProtocolBadge.backgroundTintList = ColorStateList.valueOf(
+                ContextCompat.getColor(requireContext(), badge.second),
+            )
 
             b.ivCopy.setOnClickListener { onCopy(addr) }
             b.ivEdit.setOnClickListener { onEdit(position, addr) }

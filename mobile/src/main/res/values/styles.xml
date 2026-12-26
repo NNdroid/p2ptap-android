@@ -185,6 +185,23 @@
         <item name="android:insetBottom">0dp</item>
     </style>
 
+    <!-- Compact tonal pill for multi-button toolbars (e.g. 3-up quick actions
+         inside sheets) where 24dp default horizontal padding would squeeze
+         localized labels down to one letter. -->
+    <style name="Widget.P2ptap.Button.CompactTonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.P2ptap.Pill</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/m3_button_height_compact</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="iconPadding">5dp</item>
+        <item name="iconSize">16dp</item>
+    </style>
+
     <!-- Outlined text field. The box is transparent, so the card tone shows
          through and only the 1dp hairline marks it — a fill plus a stroke plus
          a card behind it is three surfaces for one field. Corner 10dp and

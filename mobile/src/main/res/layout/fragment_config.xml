@@ -89,11 +89,13 @@
                         android:background="@drawable/bg_node_chip"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:padding="10dp">
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_key"
                             app:tint="@color/md_on_primary_container" />
 
@@ -102,8 +104,10 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
                             android:layout_weight="1"
                             android:ellipsize="middle"
+                            android:fontFamily="monospace"
                             android:singleLine="true"
                             android:text="@string/label_peer_id"
                             android:textColor="@color/md_on_primary_container"
@@ -112,8 +116,9 @@
 
                         <ImageView
                             android:id="@+id/ivCopyPeerId"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="@string/label_peer_id"
                             android:src="@drawable/ic_copy"
                             app:tint="@color/md_on_primary_container" />
                     </LinearLayout>
@@ -124,33 +129,25 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
-                        <!-- Height is wrap_content with a 48dp floor, not a fixed
-                             44dp. Both labels wrap to two lines at 12sp and a
-                             fixed 44dp box clipped them mid-glyph (the same
-                             defect the home screen's GitHub/Developer buttons
-                             had). insetTop/Bottom are zeroed because
-                             MaterialButton reserves 6dp inside the declared
-                             height, which is what turned 44dp into a 32dp
-                             content area in the first place. -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnBackupRestore"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.P2ptap.Button.FilledTonalButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="4dp"
-                            android:insetBottom="0dp"
-                            android:insetTop="0dp"
                             android:maxLines="2"
-                            android:minHeight="@dimen/home_cta_height"
+                            android:minHeight="@dimen/m3_button_height"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
                             android:text="@string/btn_backup_restore"
-                            android:textSize="12sp"
-                            app:cornerRadius="@dimen/m3_button_radius"
-                            app:icon="@drawable/ic_backup" />
+                            android:textSize="12.5sp"
+                            app:icon="@drawable/ic_backup"
+                            app:iconSize="17dp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnResetKey"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            style="@style/Widget.P2ptap.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -158,12 +155,14 @@
                             android:insetBottom="0dp"
                             android:insetTop="0dp"
                             android:maxLines="2"
-                            android:minHeight="@dimen/home_cta_height"
+                            android:minHeight="@dimen/m3_button_height"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
                             android:text="@string/action_reset_key"
-                            android:textSize="12sp"
+                            android:textSize="12.5sp"
                             android:textColor="@color/status_connecting"
-                            app:cornerRadius="@dimen/m3_button_radius"
                             app:icon="@drawable/ic_refresh"
+                            app:iconSize="17dp"
                             app:iconTint="@color/status_connecting" />
                     </LinearLayout>
 
@@ -1327,7 +1326,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="@dimen/card_gap"
                 app:cardCornerRadius="@dimen/card_corner_radius"
                 app:cardElevation="@dimen/card_elevation"
                 app:cardBackgroundColor="@color/m3_card"
@@ -1500,7 +1499,8 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="@string/group_appearance"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -1510,7 +1510,6 @@
                         style="@style/Widget.P2ptap.TextField.Dropdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
                         android:hint="@string/hint_theme_mode">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
