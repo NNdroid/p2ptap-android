@@ -26,7 +26,7 @@ android {
         // android.software.leanback required=true), and they share one
         // signing key, so a switch between them is an in-place replace.
         applicationId = "app.fjj.p2ptap"
-        minSdk = 31
+        minSdk = 28
         targetSdk = 37
 
         // Same version derivation as :mobile, on purpose: this module is built

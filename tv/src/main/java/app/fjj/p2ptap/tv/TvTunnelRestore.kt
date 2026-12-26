@@ -36,7 +36,7 @@ object TvTunnelRestore {
             Log.i(TAG, "Skip restore (${reason}): tunnel already running")
             return false
         }
-        // startForegroundService rather than startService: minSdk is 31, so
+        // startForegroundService rather than startService: minSdk is 28 (O+), so
         // the pre-O fallback would be dead code, and a background start without
         // it would throw on Android 12+.
         val start = Intent(context, P2PTapVpnService::class.java).apply {

@@ -2,7 +2,6 @@ package app.fjj.p2ptap.ui
 
 import app.fjj.p2ptap.i18n.UiMessages
 
-import android.net.InetAddresses
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import app.fjj.p2ptap.R
 import app.fjj.p2ptap.config.AppConfigManager
+import app.fjj.p2ptap.config.isNumericIpAddress
 import app.fjj.p2ptap.databinding.DialogExitNodeSelectorBinding
 import app.fjj.p2ptap.databinding.ItemExitNodePeerBinding
 import app.fjj.p2ptap.service.P2PTapVpnService
@@ -174,7 +174,7 @@ class ExitNodeSelectorDialog : LiveDataSheet() {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val target = input.text.toString().trim()
                 val peerId = target.length in 32..128 && target.matches(Regex("[1-9A-HJ-NP-Za-km-z]+"))
-                if (target.isNotBlank() && !InetAddresses.isNumericAddress(target) && !peerId) {
+                if (target.isNotBlank() && !isNumericIpAddress(target) && !peerId) {
                     input.error = getString(R.string.telemetry_invalid_exit)
                 } else { selectExitNode(target); dialog.dismiss() }
             }

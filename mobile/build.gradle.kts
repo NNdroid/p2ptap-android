@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId = "app.fjj.p2ptap"
-        minSdk = 31
+        minSdk = 28
         targetSdk = 37
         // versionCode tracks releases, not commits: it is the number of
         // published v* tags plus one, so it goes up once per release and stays

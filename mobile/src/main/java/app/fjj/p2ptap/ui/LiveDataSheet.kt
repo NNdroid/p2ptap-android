@@ -1,5 +1,6 @@
 package app.fjj.p2ptap.ui
 
+import android.os.Build
 import android.view.WindowInsets
 import android.widget.FrameLayout
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -12,9 +13,14 @@ open class LiveDataSheet : BottomSheetDialogFragment() {
         super.onStart()
         val sheetDialog = dialog as? BottomSheetDialog ?: return
         val sheet = sheetDialog.findViewById<FrameLayout>(com.google.android.material.R.id.design_bottom_sheet) ?: return
-        val metrics = requireActivity().windowManager.currentWindowMetrics
-        val insets = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars())
-        val height = ((metrics.bounds.height() - insets.top - insets.bottom) * 0.9).toInt()
+        val availableHeight = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val metrics = requireActivity().windowManager.currentWindowMetrics
+            val insets = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars())
+            metrics.bounds.height() - insets.top - insets.bottom
+        } else {
+            resources.displayMetrics.heightPixels
+        }
+        val height = (availableHeight * 0.9).toInt()
         sheet.layoutParams = sheet.layoutParams.apply { this.height = height }
         sheetDialog.behavior.apply {
             maxHeight = height

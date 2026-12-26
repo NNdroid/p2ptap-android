@@ -353,7 +353,7 @@ class TvHomeFragment : Fragment() {
         val intent = Intent(requireContext(), P2PTapVpnService::class.java).apply {
             action = P2PTapVpnService.ACTION_START
         }
-        // minSdk is 31, so the O branch is always taken and there is nothing
+        // minSdk is 28 (O+), so the O branch is always taken and there is nothing
         // to fall back to.
         requireContext().startForegroundService(intent)
     }

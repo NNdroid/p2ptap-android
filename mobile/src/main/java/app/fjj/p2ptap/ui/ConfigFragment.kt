@@ -6,7 +6,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.net.InetAddresses
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -25,6 +24,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import app.fjj.p2ptap.R
 import app.fjj.p2ptap.config.AppConfigManager
+import app.fjj.p2ptap.config.isNumericIpAddress
 import app.fjj.p2ptap.config.splitPeerAddresses
 import app.fjj.p2ptap.config.P2PConfig
 import app.fjj.p2ptap.databinding.FragmentConfigBinding
@@ -391,7 +391,7 @@ class ConfigFragment : Fragment() {
             debounceValidate(binding.tilDnsServers) {
                 val lines = binding.etDnsServers.text?.toString()
                     ?.lines()?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList()
-                val invalid = lines.firstOrNull { !InetAddresses.isNumericAddress(it) }
+                val invalid = lines.firstOrNull { !isNumericIpAddress(it) }
                 if (invalid != null) getString(R.string.err_invalid_dns_fmt, invalid)
                 else null
             }
@@ -840,7 +840,7 @@ class ConfigFragment : Fragment() {
         }
         // DNS servers (each must be a valid IP address)
         for (dns in config.dnsServers) {
-            if (dns.isNotEmpty() && !InetAddresses.isNumericAddress(dns)) {
+            if (dns.isNotEmpty() && !isNumericIpAddress(dns)) {
                 Toast.makeText(requireContext(), getString(R.string.err_invalid_dns_fmt, dns), Toast.LENGTH_SHORT).show()
                 return
             }
@@ -903,7 +903,7 @@ class ConfigFragment : Fragment() {
         if (!s.contains("/")) return false
         val parts = s.split("/")
         if (parts.size != 2) return false
-        if (!android.net.InetAddresses.isNumericAddress(parts[0])) return false
+        if (!isNumericIpAddress(parts[0])) return false
         val prefix = parts[1].toIntOrNull() ?: return false
         return prefix in 0..128
     }
