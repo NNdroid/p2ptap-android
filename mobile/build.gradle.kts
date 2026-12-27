@@ -1,5 +1,5 @@
+import java.time.Instant
 import java.time.ZoneOffset
-import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
 plugins {
@@ -47,8 +47,13 @@ android {
             workingDir(rootDir)
             commandLine("git", "rev-parse", "--short=7", "HEAD")
         }.standardOutput.asText.get().trim()
-        val repoVersion =
-            "v1.0.${ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyyMMdd"))}.${repoCount}-${repoHash}"
+        val repoDate = Instant.ofEpochSecond(
+            providers.exec {
+                workingDir(rootDir)
+                commandLine("git", "show", "-s", "--format=%ct", "HEAD")
+            }.standardOutput.asText.get().trim().toLong()
+        ).atOffset(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyyMMdd"))
+        val repoVersion = "v1.0.${repoDate}.${repoCount}-${repoHash}"
         versionName = System.getenv("APP_VERSION_NAME")
             ?: project.findProperty("APP_VERSION_NAME")?.toString()
             ?: repoVersion

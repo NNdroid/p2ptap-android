@@ -28,7 +28,7 @@ on:
         default: 0
         type: number
       version_name:
-        description: 'Override versionName (empty = auto-compute from date/commit)'
+        description: 'Override versionName (empty = auto-compute from commit date/count/hash)'
         required: false
         default: ''
         type: string
@@ -188,14 +188,13 @@ jobs:
           INPUT_VERSION_CODE: ${{ github.event.inputs.version_code }}
           INPUT_VERSION_NAME: ${{ github.event.inputs.version_name }}
         run: |
-          # Compute version ONCE here, before any Gradle invocation. Without
-          # this, build.gradle.kts computes it per Gradle invocation using
-          # ZonedDateTime.now(), so APK and AAB (built in separate invocations)
-          # can end up with different versionName strings.
+          # Compute version ONCE here, before any Gradle invocation, using the
+          # latest commit's UTC date so APP_VERSION_CODE / APP_VERSION_NAME stay
+          # deterministic and identical across APK and AAB Gradle invocations.
           TAG_COUNT=$(git tag --list "v*" | wc -l)
           REPO_COUNT=$(git rev-list --count HEAD)
           REPO_HASH=$(git rev-parse --short=7 HEAD)
-          DATE=$(date -u +%Y%m%d)
+          DATE=$(TZ=UTC0 git show -s --format=%cd --date=format-local:%Y%m%d HEAD)
 
           # Version code: manual override takes priority
           if [ "${INPUT_VERSION_CODE}" -gt 0 ] 2>/dev/null; then
